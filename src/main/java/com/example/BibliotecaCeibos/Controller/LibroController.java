@@ -19,6 +19,20 @@ public class LibroController {
         return libroRepository.findAllWithDetails();
     }
 
+    @GetMapping("/search")
+    public List<Libro> search(
+            @RequestParam(required = false) String titulo,
+            @RequestParam(required = false) String autor,
+            @RequestParam(required = false) Integer deweyId) {
+
+        if ((titulo == null || titulo.isEmpty()) && (autor == null || autor.isEmpty()) && deweyId == null) { // MODIFICADO: Usa deweyId en la condición
+            return libroRepository.findAllWithDetails();
+        }
+
+        return libroRepository.searchLibros(titulo, autor, deweyId);
+    }
+
+
     @GetMapping("/{id}")
     public Libro getById(@PathVariable Integer id) {
         return libroRepository.findById(id).orElse(null);
@@ -26,6 +40,7 @@ public class LibroController {
 
     @PostMapping
     public Libro create(@RequestBody Libro libro) {
+        libro.setIdLibro(null);
         return libroRepository.save(libro);
     }
 

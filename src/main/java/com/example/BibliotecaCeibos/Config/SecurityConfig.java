@@ -50,14 +50,14 @@ public class SecurityConfig {
                         .requestMatchers("/api/rolesempleados/**").hasRole("ADMIN")
                         .requestMatchers("/api/empleados/**").hasRole("ADMIN")
                         .requestMatchers("/api/ejemplares/**").hasRole("ADMIN")
-                        .requestMatchers("/api/autores/**").hasRole("ADMIN")  
                         .requestMatchers("/api/autorlibro/**").hasRole("ADMIN")
-                        .requestMatchers("/api/dewey/**").hasRole("ADMIN")
 
                         .requestMatchers("/api/biblioteca/**").hasAnyRole("USER", "ADMIN")
+
                         .requestMatchers("/api/libros/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/autores/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/reservas/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/dewey/**").hasAnyRole("USER", "ADMIN")
 
                         .anyRequest().authenticated()
                 )
